@@ -1,0 +1,41 @@
+{
+  "name": "auction-detonator-workspace",
+  "private": true,
+  "description": "Auction Detonator: the addon (AuctionDetonator/, Lua) and the Companion desktop app (companion/, TypeScript).",
+  "license": "GPL-3.0",
+  "workspaces": [
+    "packages/*",
+    "companion"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "build": "npm run build --workspace companion",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "dev": "npm run dev --workspace companion",
+    "harness:ui": "npm run build && vitest run --config vitest.ui.config.mts",
+    "goblin:shots": "npm run build && vitest run --config vitest.goblin.config.mts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "@types/pngjs": "6.0.5",
+    "eslint": "10.13.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.13.0",
+    "pixelmatch": "7.2.0",
+    "playwright": "1.63.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.2",
+    "vitest": "5.0.5"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

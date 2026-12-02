@@ -1,0 +1,37 @@
+name: Lint
+
+# Luacheck reads the addon only: it runs when the addon (or its rules) changed.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "AuctionDetonator/**"
+      - ".luacheckrc"
+      - ".github/workflows/lint.yml"
+  pull_request:
+    paths:
+      - "AuctionDetonator/**"
+      - ".luacheckrc"
+      - ".github/workflows/lint.yml"
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request (or to main) stops the run before it: only the last one counts.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  luacheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Luacheck
+        uses: nebularg/actions-luacheck@d4137dd840545b28521ed21931e06913d93c0bc1 # v1 (v1.1.2)
+        with:
+          args: --no-color -q
+          annotate: warning

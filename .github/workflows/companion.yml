@@ -1,0 +1,73 @@
+name: Companion
+
+# Checks the Companion (desktop app) and its shared packages. It never publishes anything.
+# A pull request is checked on Linux, main on Windows; the Run button (workflow_dispatch) checks both.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "companion/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.base.json"
+      - "vitest.config.mts"
+      - "eslint.config.mjs"
+      - ".github/workflows/companion.yml"
+  pull_request:
+    paths:
+      - "companion/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.base.json"
+      - "vitest.config.mts"
+      - "eslint.config.mjs"
+      - ".github/workflows/companion.yml"
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request (or to main) stops the run before it: only the last one counts.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every release ships a Windows installer and a Linux AppImage: the same checks run on both.
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || github.event_name == 'push' && '["windows-latest"]' || '["windows-latest", "ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # npm does not always run Electron's own download step: run it on purpose.
+      - name: Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build

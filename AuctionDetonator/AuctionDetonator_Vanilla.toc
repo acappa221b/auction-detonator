@@ -1,0 +1,176 @@
+## Interface: 11509
+## Title: Auction Detonator
+## Notes: Sell in 3 clicks. Buy in 1. Easier gold in WoW: Classic Era.
+## Notes-ptBR: Vender em 3 cliques. Comprar em 1. Ouro mais fácil no WoW: Classic Era.
+## Notes-deDE: Verkaufen in 3 Klicks. Kaufen in 1. Leichteres Gold in WoW: Classic Era.
+## Notes-frFR: Vendez en 3 clics. Achetez en 1. De l'or plus facile dans WoW: Classic Era.
+## Notes-esES: Vende en 3 clics. Compra en 1. Oro más fácil en WoW: Classic Era.
+## Notes-esMX: Vende en 3 clics. Compra en 1. Oro más fácil en WoW: Classic Era.
+## Notes-itIT: Vendi in 3 clic. Compra in 1. Oro più facile in WoW: Classic Era.
+## Notes-ruRU: Продажа в 3 клика. Покупка в 1. Золото проще в WoW: Classic Era.
+## Notes-zhCN: 三次点击出售，一次点击购买。在 WoW: Classic Era 中更轻松地赚金。
+## Author: acappa221b
+## Version: @project-version@
+## X-Curse-Project-ID: 1746659
+## X-Website: https://www.curseforge.com/projects/1746659
+## X-License: GPL-3.0
+## X-Category: Auction/Economy
+## Category-enUS: Auctions
+## Category-ptBR: Leilões
+## SavedVariables: AUCTIONDETONATOR_DB, AUCTIONDETONATOR_CONFIG, AUCTIONDETONATOR_LISTS, AUCTIONDETONATOR_ACCOUNT, AUCTIONDETONATOR_PERF
+## SavedVariablesPerCharacter: AUCTIONDETONATOR_LEDGER
+## OptionalDeps: AuctionDetonatorData, Auctionator, TradeSkillMaster
+## IconTexture: Interface\AddOns\AuctionDetonator\Media\Icon
+## AddonCompartmentFunc: AuctionDetonator_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: AuctionDetonator_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: AuctionDetonator_OnCompartmentLeave
+
+Core\Perf.lua
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDeflate\LibDeflate.lua
+
+Locales\enUS.lua
+Locales\ptBR.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+
+Core\Compat.lua
+Core\Events.lua
+Core\Config.lua
+Core\Features.lua
+Core\Util.lua
+Core\Init.lua
+Scan\AHLegacy.lua
+Scan\AH.lua
+
+Data\Pack.lua
+Data\DB.lua
+Data\Account.lua
+Data\Companion.lua
+Data\Inventory.lua
+Data\Routes.lua
+Data\SkillRanges.lua
+Data\SkillRangesEra.lua
+Data\SkillRangesTBC.lua
+Data\Ledger.lua
+Data\LedgerQuery.lua
+Data\Shelves.lua
+Data\Lists.lua
+Data\Share.lua
+Data\Finance.lua
+Data\Activity.lua
+Data\Mailbox.lua
+Data\Money.lua
+Data\DisenchantLog.lua
+Data\Alerts.lua
+Data\SniperBook.lua
+Data\VendorData.lua
+Data\Vendors.lua
+Data\Worth.lua
+Data\FarmTracker.lua
+Data\Realm.lua
+Data\ItemHours.lua
+Data\NoDisenchant.lua
+Data\Disenchant.lua
+Data\DisenchantEra.lua
+Data\DisenchantTBC.lua
+Core\Bags.lua
+
+Engine\Pricing.lua
+Engine\Duration.lua
+Engine\Opportunities.lua
+Engine\Search.lua
+Engine\SearchSyntax.lua
+Engine\Leveling.lua
+Engine\Verdict.lua
+Engine\Hourly.lua
+
+Scan\Throttle.lua
+Scan\Market.lua
+Scan\ItemSearch.lua
+Scan\Replicate.lua
+Scan\Owned.lua
+Scan\Sniper.lua
+Scan\Diag.lua
+
+Trade\Post.lua
+Trade\Buy.lua
+Trade\Purchase.lua
+Trade\Recycle.lua
+Trade\PostScan.lua
+Trade\Mailer.lua
+Trade\MailCollect.lua
+Trade\Destroy.lua
+Trade\Junk.lua
+Trade\Repair.lua
+Trade\VendorPlus.lua
+Trade\VendorRoute.lua
+Trade\ShoppingRun.lua
+
+Crafting\TradeSkillLegacy.lua
+Crafting\Crafting.lua
+Crafting\Cooldowns.lua
+Crafting\Queue.lua
+Crafting\Workshop.lua
+Social\Sync.lua
+
+UI\Widgets.lua
+UI\GameWindow.lua
+UI\Theme.lua
+UI\Gamepad.lua
+UI\Dialogs.lua
+UI\Demo.lua
+UI\Chrome.lua
+UI\PriceChart.lua
+UI\PriceChartHours.lua
+UI\LineChart.lua
+UI\FilterPanel.lua
+UI\Tooltip.lua
+UI\RecycleView.lua
+UI\PostScanView.lua
+UI\SellTab.lua
+UI\BuyTab.lua
+UI\SniperTab.lua
+UI\AlertsTab.lua
+UI\ProfitCrafts.lua
+UI\RecipeBook.lua
+UI\WorkshopWindow.lua
+UI\CooldownsView.lua
+UI\ProfessionsTab.lua
+UI\DEGearCard.lua
+UI\OpportunitiesTab.lua
+UI\HourFlipTab.lua
+UI\LetterView.lua
+UI\MailPanel.lua
+UI\InboxWindow.lua
+UI\MailWindow.lua
+UI\VendorPanel.lua
+UI\RecipeCard.lua
+UI\CraftPanel.lua
+UI\Vault.lua
+UI\ListsWindow.lua
+UI\InventoryWindow.lua
+UI\FarmWindow.lua
+UI\ActivityWindow.lua
+UI\Manual.lua
+UI\MapPins.lua
+UI\Scale.lua
+UI\AuctionsTotal.lua
+UI\AuctionsTab.lua
+UI\EndingBidsView.lua
+UI\BuyHub.lua
+UI\Shell.lua
+UI\Tabs.lua
+UI\FeatureToggle.lua
+UI\Options.lua
+UI\Coexist.lua
+API\PriceBridge.lua
+UI\Mastercraft.lua
+
+API\v1.lua
+Core\Slash.lua

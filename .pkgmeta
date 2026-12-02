@@ -1,0 +1,43 @@
+package-as: AuctionDetonator
+
+# The addon lives in the AuctionDetonator/ subfolder of this repo.
+# The packager wraps the repo as AuctionDetonator/, so we move the inner folder up.
+move-folders:
+  AuctionDetonator/AuctionDetonator: AuctionDetonator
+
+ignore:
+  - docs
+  - Auctionator
+  - README.md
+  - .luacheckrc
+  - .github
+  - tools
+  # The brand art and the store files (tools/make-brand.py).
+  - assets
+  # The Companion (desktop app) and its backend are not part of the addon package.
+  - companion
+  - packages
+  - backend
+  - package.json
+  - package-lock.json
+  - node_modules
+  - tsconfig.base.json
+  - vitest.config.mts
+  - vitest.goblin.config.mts
+  - vitest.shots.config.mts
+  - vitest.ui.config.mts
+  - vitest.video.config.mts
+  - site
+  - eslint.config.mjs
+  - TradeSkillMaster
+  - CHANGELOG-COMPANION.md
+  # The phone app (Android and iOS) is not part of the addon package either.
+  - mobile
+  - codemagic.yaml
+
+enable-nolib-creation: no
+
+# The CurseForge changelog: the English CHANGELOG.md (the Discord post uses the same text).
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

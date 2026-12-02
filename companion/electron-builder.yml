@@ -1,0 +1,55 @@
+# The Windows installer (npm run dist) and the Linux AppImage (npm run dist:linux) of the
+# Auction Detonator Companion.
+# Releases are made by .github/workflows/companion-release.yml on a "companion-v*" tag.
+appId: com.auctionatorpedo.companion
+# Everything is "Auction Detonator Companion" (src/main/identity.ts). The appId never changes: an
+# update finds the installed app by it (and keeps its install folder).
+productName: Auction Detonator Companion
+copyright: Copyright © 2026 acappa221b. GPL-3.0.
+directories:
+  output: release
+  buildResources: build
+# Everything the app needs is bundled in out/ (no runtime packages, no native modules).
+files:
+  - out/**/*
+  - package.json
+npmRebuild: false
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: AuctionDetonator-Companion-Setup-${version}.${ext}
+# Linux: one AppImage file (x64). It updates itself in place (src/main/updater.ts).
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  icon: build/icon.png
+  category: Utility
+  synopsis: Sync, history and community prices for the Auction Detonator addon
+  desktop:
+    entry:
+      Name: Auction Detonator Companion
+  artifactName: AuctionDetonator-Companion-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  # A new name renames the old shortcuts on the next install (same appId).
+  shortcutName: Auction Detonator Companion
+  uninstallDisplayName: Auction Detonator Companion ${version}
+  # Your local database and settings stay when the app is removed.
+  deleteAppDataOnUninstall: false
+  license: ../LICENSE
+publish: null
+# The tray, window and notification icon (loaded from resources at run time): .ico on Windows,
+# .png on Linux (it cannot read .ico).
+extraResources:
+  - from: build/icon.ico
+    to: icon.ico
+  - from: build/icon.png
+    to: icon.png

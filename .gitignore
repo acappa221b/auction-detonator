@@ -1,0 +1,33 @@
+# Build / packager
+.release/
+*.zip
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Companion (Node / Electron)
+node_modules/
+companion/out/
+companion/release/
+companion/dist/
+packages/*/dist/
+*.tsbuildinfo
+coverage/
+*-debug.log
+# Local keys of the Companion build (see companion/.env.example). Never committed.
+.env.local
+*.env.local
+# The UI harness output (screenshots, report). Made again on every run.
+companion/harness/out/
+# Your own addon files, to test the Companion with real data. Never committed: they have
+# character and buyer names.
+companion/harness/real/
+
+# Python
+__pycache__/
+
+# The performance tests (tools/perf-weak.ps1, tools/perf-sample.ps1, tools/perf-report.lua).
+perf-out/
